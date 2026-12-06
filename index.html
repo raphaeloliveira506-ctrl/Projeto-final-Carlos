@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ff4fd8">
+  <meta name="color-scheme" content="light">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ateliê">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="description" content="Ateliê das Bonequinhas - Vista sua princesa e participe do desfile no castelo!">
+  <title>Ateliê das Bonequinhas 👑✨</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <noscript>
+    <p class="noscript-aviso">💖 Para jogar, ative o JavaScript do navegador e recarregue esta página. Não precisa baixar nem instalar nada!</p>
+  </noscript>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Tutorial: botão + caixa de dicas -->
+  <button id="btn-tutorial" class="btn-tutorial" type="button" aria-pressed="false" aria-controls="tutorial-caixa">
+    <span class="bt-icone" aria-hidden="true">❓</span><span class="bt-texto">Tutorial: <span id="tutorial-estado">desligado</span></span>
+  </button>
+  <aside id="tutorial-caixa" class="tutorial-caixa" role="region" aria-label="Dicas do tutorial" aria-live="polite" hidden>
+    <div class="tutorial-topo">
+      <span class="tutorial-mascote" aria-hidden="true">🧚</span>
+      <strong id="tutorial-titulo">Dica</strong>
+      <span class="tutorial-contagem" id="tutorial-contagem"></span>
+      <button class="tutorial-fechar" id="tutorial-fechar" type="button" aria-label="Fechar tutorial">✖</button>
+    </div>
+    <p class="tutorial-texto" id="tutorial-texto"></p>
+    <div class="tutorial-nav">
+      <button type="button" id="tutorial-ant">⬅ Anterior</button>
+      <button type="button" id="tutorial-prox">Próxima dica ➡</button>
+    </div>
+  </aside>
+
+  <!-- Acessibilidade: modo para daltonismo -->
+  <button id="btn-daltonico" class="btn-daltonico" type="button" aria-pressed="false"
+          title="Ajuda quem não distingue bem algumas cores">
+    <span class="bt-icone" aria-hidden="true">🎨</span><span class="bt-texto">Modo daltônico: <span id="daltonico-estado">desligado</span></span>
+  </button>
+
+  <!-- ==================== TELA INÍCIO ==================== -->
+  <section id="tela-inicio" class="tela active">
+    <div class="castle-bg">
+      <div class="moedas-bar">🪙 <span id="moedas-inicio">0</span> moedas</div>
+      <div class="castle">
+        <div class="tower tower-left"></div>
+        <div class="tower tower-right"></div>
+        <div class="tower tower-center"></div>
+        <div class="main-gate">
+          <div class="gate-door"></div>
+        </div>
+        <div class="flag"></div>
+      </div>
+      <h1 class="game-title">Ateliê das Bonequinhas 👑</h1>
+      <p class="subtitle">Escolha sua bonequinha princesa para começar! 💖</p>
+      <p class="hint" id="hint">✨ Ganhe moedas 🪙 no Quiz ou na Beleza para desbloquear novas bonequinhas.</p>
+
+      <!-- Jogo 100% web: roda no navegador do PC e do celular, sem baixar nem instalar nada -->
+      <p class="web-badge">🌐 Jogue direto no navegador — <strong>sem baixar nada!</strong></p>
+      <p class="device-hint">🖱️ No PC: clique ou use Tab + Enter &nbsp;·&nbsp; 📱 No celular: toque na tela</p>
+
+      <section class="colecao" aria-labelledby="titulo-liberadas">
+        <div class="colecao-topo">
+          <h2 id="titulo-liberadas">💖 Minhas bonequinhas</h2>
+          <span class="contador" id="contador"></span>
+        </div>
+        <progress class="progresso" id="progresso" value="0" max="1" aria-label="Bonequinhas desbloqueadas"></progress>
+        <div class="princess-grid" id="grid-liberadas"></div>
+      </section>
+
+      <section class="colecao colecao-bloqueada" id="secao-bloqueadas" aria-labelledby="titulo-bloqueadas">
+        <div class="colecao-topo">
+          <h2 id="titulo-bloqueadas">🔒 Para desbloquear</h2>
+        </div>
+        <div id="grupos-bloqueadas"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ==================== TELA MONTAGEM ==================== -->
+  <section id="tela-montagem" class="tela">
+    <header class="montagem-header">
+      <button class="btn-voltar" id="btn-voltar-inicio" type="button">↩️ Voltar ao início</button>
+      <h2 class="boneca-nome" id="nome-boneca">Princesa</h2>
+      <span class="estrelas" id="estrelas">⭐ 0</span>
+    </header>
+    <div class="montagem-body">
+      <div class="preview-card">
+        <div class="preview-frame" id="preview-frame"></div>
+        <div class="doll-name-badge" id="doll-name-badge"></div>
+      </div>
+      <div class="controls">
+        <div class="control-group">
+          <label>👗 Roupa da Princesa</label>
+          <div class="options" id="ops-roupa"></div>
+          <p class="sel" id="sel-roupa"></p>
+        </div>
+        <div class="control-group">
+          <label>🎨 Cor do Cabelo</label>
+          <div class="options colors" id="ops-cabelo"></div>
+        </div>
+        <div class="control-group">
+          <label>💇 Tipo de Cabelo</label>
+          <div class="options" id="ops-tipo"></div>
+          <p class="sel" id="sel-tipo"></p>
+        </div>
+        <div class="control-group">
+          <label>👁️ Cor dos Olhos</label>
+          <div class="options colors" id="ops-olhos"></div>
+        </div>
+        <div class="modos">
+          <button class="btn-duelo btn-quiz" id="btn-modo-quiz" type="button">🧠 Modo Quiz</button>
+          <button class="btn-duelo btn-beleza" id="btn-modo-beleza" type="button">💅 Modo Beleza</button>
+        </div>
+      </div>
+      <aside class="control-group painel-atributos" aria-live="polite">
+        <label>✨ Atributos (valem no Modo Beleza)</label>
+        <div class="atributos" id="atributos"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== TELA DESFILE ==================== -->
+  <section id="tela-desfile" class="tela">
+    <header class="desfile-header">
+      <h2>🧠 Modo Quiz: Desfile no Castelo 🏰</h2>
+      <div class="pontuacao">Pontos: <span id="pontos">0</span> / 5</div>
+      <button class="btn-voltar" id="btn-sair-quiz" type="button">↩️ Sair</button>
+    </header>
+    <div class="castle-redcarpet" id="cenario-desfile">
+      <div class="castle-silhouette" id="castle-sil"></div>
+      <div class="red-carpet">
+        <div class="carpet-shine"></div>
+      </div>
+      <div class="contestants" id="contestants"></div>
+    </div>
+    <div class="quiz-area" id="quiz-area" hidden>
+      <div class="quiz-card">
+        <span class="tema-pergunta" id="tema-pergunta"></span>
+        <p id="pergunta"></p>
+        <div id="alternativas" class="alternativas"></div>
+        <p class="teclas-dica" aria-hidden="true">⌨️ No PC, você também pode responder com as teclas 1–4</p>
+      </div>
+      <div id="feedback" role="status"></div>
+    </div>
+    <div class="botoes-desfile">
+      <button class="btn-proxima" id="btn-proxima" type="button" hidden>Próxima pergunta ➜</button>
+      <button class="btn-finalizar" id="btn-finalizar" type="button" hidden>Finalizar Desfile 🏆</button>
+    </div>
+  </section>
+
+  <!-- ==================== TELA MODO BELEZA ==================== -->
+  <section id="tela-beleza" class="tela">
+    <header class="desfile-header">
+      <h2>💅 Modo Beleza: Disputa no Castelo 👑</h2>
+      <div class="pontuacao">Rodada <span id="beleza-rodada">1</span> / <span id="beleza-total">3</span></div>
+    </header>
+    <div class="beleza-body">
+      <div class="beleza-tema-card">
+        <p class="beleza-tema-label">👑 A rainha pediu:</p>
+        <p class="beleza-frase" id="beleza-frase"></p>
+      </div>
+      <div class="beleza-grid">
+        <div class="preview-card">
+          <div class="beleza-preview" id="beleza-preview"></div>
+        </div>
+        <div class="control-group">
+          <label>👗 Escolha a roupa certa para o tema</label>
+          <div class="options" id="beleza-ops-roupa"></div>
+          <p class="sel" id="beleza-sel-roupa"></p>
+          <p class="teclas-dica" aria-hidden="true">⌨️ No PC, você também pode escolher a roupa com as teclas 1–6</p>
+          <div class="atributos" id="beleza-atributos"></div>
+          <button class="btn-duelo btn-beleza" id="btn-desfilar" type="button">✨ Desfilar!</button>
+        </div>
+      </div>
+      <div class="beleza-resultado" id="beleza-resultado" hidden></div>
+      <div class="botoes-desfile">
+        <button class="btn-proxima" id="btn-beleza-proxima" type="button" hidden>Próxima rodada ➜</button>
+        <button class="btn-finalizar" id="btn-beleza-finalizar" type="button" hidden>Finalizar Desfile 🏆</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FIM DE DESFILE ==================== -->
+  <div id="modal-frase" class="modal" hidden>
+    <div class="modal-card">
+      <h2 class="modal-titulo" id="modal-titulo">🏆 Fim do desfile!</h2>
+      <p class="frase-texto" id="frase-texto"></p>
+      <p class="frase-ganha" id="frase-ganha"></p>
+      <p class="frase-total" id="frase-total"></p>
+      <div class="atributos" id="frase-ranking" hidden></div>
+      <button class="btn-novo-jogo" id="btn-voltar-selecao" type="button">Escolher personagem 💖</button>
+    </div>
+  </div>
+
+  <!-- ==================== TELA RESULTADO ==================== -->
+  <section id="tela-resultado" class="tela">
+    <div class="celebration">
+      <div class="confetti" id="confetti"></div>
+      <h1 class="celebrate-title">🎉 Parabéns, Princesa! 🎉</h1>
+      <p class="msg-resultado" id="msg-resultado"></p>
+      <div class="podium" id="podium"></div>
+      <button class="btn-novo-jogo" id="btn-novo-jogo" type="button">Jogar Novamente 💖</button>
+    </div>
+  </section>
+</body>
+</html>
