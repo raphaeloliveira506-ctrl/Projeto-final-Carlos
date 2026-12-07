@@ -1,0 +1,1643 @@
+:root {
+  --bg: #fff5fb;
+  --ink: #4a1d6b;
+  --soft: #fce4ec;
+  --acc: #ff4fd8;
+  --acc2: #ffd54f;
+  --acc3: #7c5cff;
+  --line: #f3bce6;
+  --muted: #a67cab;
+  --gold: #ffcc33;
+  --white: #ffffff;
+  --shadow: 0 8px 24px rgba(124, 92, 255, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Nunito", system-ui, sans-serif;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 99px;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 4px solid var(--acc);
+  outline-offset: 3px;
+}
+
+/* ===== Utilitário de telas ===== */
+.tela {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  padding-bottom: 24px;
+}
+.tela.active {
+  display: block;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 50;
+  max-width: calc(100% - 32px);
+  padding: 12px 20px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: white;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.toast.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ===== TELA INÍCIO - Castelo ===== */
+.castle-bg {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(180deg, #ffd1f7 0%, #ffb7e6 45%, #e8a8e0 100%);
+  padding: 40px 5% 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.castle {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 300px;
+  margin-bottom: 24px;
+}
+
+.tower {
+  position: absolute;
+  background: linear-gradient(180deg, #ffb7e6, #f8a5d8);
+  border: 4px solid #c770b8;
+  border-radius: 12px 12px 0 0;
+}
+.tower-left {
+  width: 95px;
+  height: 150px;
+  left: 10px;
+  top: 60px;
+}
+.tower-right {
+  width: 95px;
+  height: 150px;
+  right: 10px;
+  top: 60px;
+}
+.tower-center {
+  width: 140px;
+  height: 200px;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 10px;
+}
+.tower::after {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-bottom: 18px solid #c770b8;
+}
+.tower-center::after {
+  top: -26px;
+  border-left: 22px solid transparent;
+  border-right: 22px solid transparent;
+  border-bottom: 26px solid #c770b8;
+}
+
+.main-gate {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 90px;
+  background: #d48ac7;
+  border-top: 6px solid #c770b8;
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+}
+.gate-door {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #c770b8 0,
+    #c770b8 14px,
+    transparent 14px,
+    transparent 28px
+  );
+  border-radius: 10px 10px 0 0;
+}
+
+.flag {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 14px solid transparent;
+  border-right: 14px solid transparent;
+  border-bottom: 22px solid #ff4fd8;
+}
+
+.game-title {
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.2rem, 9vw, 3.2rem);
+  margin: 6px 0 4px;
+  color: var(--ink);
+  text-align: center;
+  text-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+}
+
+.subtitle {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.princess-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 900px;
+  margin: 10px auto 0 auto;
+  justify-items: center;
+}
+
+.card-princess {
+  position: relative;
+  border: 5px solid var(--acc);
+  border-radius: 30px;
+  background: var(--white);
+  padding: 14px 12px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 8px 24px rgba(255, 79, 216, 0.25);
+  min-height: 260px;
+  justify-content: center;
+}
+.card-princess:hover {
+  transform: translateY(-6px);
+  border-color: var(--acc2);
+  box-shadow: 0 14px 32px rgba(255, 79, 216, 0.4);
+}
+.card-princess[aria-pressed="true"] {
+  border-color: var(--acc2);
+  background: var(--soft);
+  box-shadow: 0 10px 28px rgba(255, 213, 79, 0.35);
+}
+.card-princess svg {
+  display: block;
+  width: 120px;
+  height: auto;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+}
+.card-name-princess {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.hint {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ===== TELA MONTAGEM ===== */
+.montagem-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 18px 5%;
+  background: var(--white);
+  border-bottom: 4px solid var(--line);
+}
+
+.btn-voltar {
+  padding: 10px 16px;
+  background: var(--muted);
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.btn-voltar:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.boneca-nome {
+  margin: 0;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 1.8rem;
+  color: var(--ink);
+  text-align: center;
+}
+
+.estrelas {
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 6px 12px;
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 99px;
+  border: 2px solid var(--line);
+}
+
+.montagem-body {
+  max-width: 1000px;
+  margin: 24px auto 0;
+  padding: 0 5%;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.preview-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: var(--white);
+  padding: 20px;
+  border-radius: 30px;
+  border: 4px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.preview-frame {
+  width: 260px;
+  height: 380px;
+  background: linear-gradient(135deg, #ffd1f7, #f8a5d8);
+  border-radius: 24px;
+  border: 4px solid var(--white);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.08);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+}
+.preview-frame svg {
+  max-width: 92%;
+  max-height: 92%;
+  height: auto;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.15));
+}
+
+.doll-name-badge {
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--ink);
+  padding: 8px 16px;
+  background: var(--soft);
+  border-radius: 99px;
+  border: 2px solid var(--line);
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.control-group {
+  background: var(--white);
+  padding: 18px;
+  border-radius: 24px;
+  border: 4px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.control-group label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  padding: 10px 16px;
+  border: 3px solid var(--line);
+  border-radius: 99px;
+  background: var(--white);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--acc);
+}
+.chip[aria-pressed="true"] {
+  border-color: var(--acc);
+  background: var(--acc);
+  color: white;
+  box-shadow: 0 4px 12px rgba(255, 79, 216, 0.35);
+}
+
+.colors .chip {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 0;
+  border-width: 4px;
+}
+.colors .chip[aria-pressed="true"] {
+  box-shadow: 0 0 0 4px var(--white), 0 4px 12px rgba(255, 79, 216, 0.35);
+}
+
+.sel {
+  margin-top: 10px;
+  font-weight: 600;
+  color: var(--acc);
+  font-size: 0.95rem;
+}
+
+.btn-duelo {
+  width: 100%;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, var(--acc2), #ffb700);
+  color: #5a3a00;
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin-top: 12px;
+  box-shadow: 0 6px 16px rgba(255, 213, 79, 0.4);
+}
+.btn-duelo:hover {
+  filter: brightness(1.1);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(255, 213, 79, 0.55);
+}
+
+/* ===== TELA DESFILE ===== */
+.desfile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 18px 5%;
+  background: var(--white);
+  border-bottom: 4px solid var(--line);
+}
+
+.desfile-header h2 {
+  margin: 0;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 1.7rem;
+  color: var(--ink);
+}
+
+.pontuacao {
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 6px 14px;
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: 99px;
+  border: 2px solid var(--line);
+}
+
+.castle-redcarpet {
+  position: relative;
+  max-width: 900px;
+  margin: 24px auto 0;
+  padding: 0 5%;
+  height: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.castle-silhouette {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 900px;
+  height: 220px;
+  background: linear-gradient(to bottom, #7c5cff, #5a3a99);
+  clip-path: polygon(
+    0% 100%, 8% 100%, 8% 82%, 12% 82%, 12% 100%, 22% 100%, 22% 60%,
+    26% 60%, 26% 100%, 36% 100%, 36% 72%, 40% 72%, 40% 100%, 50% 100%,
+    50% 58%, 54% 58%, 54% 100%, 64% 100%, 64% 72%, 68% 72%, 68% 100%,
+    78% 100%, 78% 58%, 82% 58%, 82% 100%, 92% 100%, 92% 78%, 96% 78%,
+    96% 100%, 100% 100%
+  );
+  z-index: 1;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.red-carpet {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  max-width: 700px;
+  height: 150px;
+  background: #d00000;
+  border-radius: 20px 20px 60px 60px;
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.25), 0 10px 30px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+  overflow: hidden;
+}
+.carpet-shine {
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  animation: shine 4s infinite;
+}
+@keyframes shine {
+  0% { left: -60%; }
+  100% { left: 110%; }
+}
+
+.contestants {
+  position: relative;
+  z-index: 3;
+  margin-top: 180px;
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+.contestant-card {
+  width: 150px;
+  background: var(--white);
+  border: 5px solid var(--line);
+  border-radius: 22px;
+  padding: 10px 8px 14px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, border-color 0.2s;
+}
+.contestant-card .rank {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 28px;
+  background: var(--gold);
+  color: #5a3a00;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 0.85rem;
+  border: 3px solid var(--white);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.contestant-card svg {
+  width: 110px;
+  height: auto;
+  margin-bottom: 6px;
+}
+.contestant-card .nome-contestant {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.quiz-area {
+  max-width: 640px;
+  margin: 24px auto 0;
+  padding: 0 5%;
+}
+
+.quiz-card {
+  background: var(--white);
+  padding: 24px;
+  border-radius: 28px;
+  border: 5px solid var(--line);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+#pergunta {
+  margin: 0 0 18px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.alternativas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.btn-alt {
+  padding: 14px;
+  background: var(--soft);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 16px;
+  border: 4px solid var(--line);
+}
+.btn-alt:hover {
+  border-color: var(--acc);
+  transform: translateY(-2px);
+}
+.btn-alt.correta {
+  background: #69f0ae;
+  border-color: #2ecc71;
+  color: #14532d;
+}
+.btn-alt.errada {
+  background: #ff7675;
+  border-color: #e74c3c;
+  color: #7b2c2c;
+}
+
+#feedback {
+  margin-top: 12px;
+  font-weight: 700;
+  font-size: 1rem;
+  min-height: 1.2em;
+}
+
+.botoes-desfile {
+  max-width: 700px;
+  margin: 20px auto 0;
+  padding: 0 5%;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-proxima,
+.btn-finalizar {
+  flex: 1 1 220px;
+  padding: 14px 24px;
+  font-weight: 800;
+  font-size: 1rem;
+}
+.btn-proxima {
+  background: var(--acc3);
+  color: white;
+}
+.btn-finalizar {
+  background: linear-gradient(135deg, var(--acc2), #ffb700);
+  color: #5a3a00;
+}
+
+/* ===== TELA RESULTADO ===== */
+.celebration {
+  max-width: 700px;
+  margin: 40px auto 0;
+  padding: 0 5%;
+  text-align: center;
+}
+
+.confetti {
+  position: relative;
+  height: 120px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.celebrate-title {
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  margin: 10px 0 8px;
+  color: var(--ink);
+}
+
+.msg-resultado {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--acc);
+  margin: 0 0 24px;
+}
+
+.podium {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.podium-lugar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.podium-lugar.primeiro { width: 120px; }
+.podium-lugar.segundo { width: 100px; }
+.podium-lugar.terceiro { width: 80px; }
+
+.podio-pe {
+  height: 120px;
+  border-radius: 16px 16px 0 0;
+  background: var(--line);
+  width: 100%;
+}
+.primeiro .podio-pe { background: var(--gold); height: 170px; }
+.segundo .podio-pe { background: #b8b8b8; height: 140px; }
+.terceiro .podio-pe { background: #cd7f32; height: 110px; }
+
+.podio-personagem {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 6px solid var(--white);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  background: var(--white);
+}
+.podio-personagem svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.podio-nome {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.podio-pos {
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--acc);
+  margin-top: 2px;
+}
+
+.btn-novo-jogo {
+  padding: 16px 30px;
+  background: var(--acc);
+  color: white;
+  font-weight: 800;
+  font-size: 1.1rem;
+  box-shadow: 0 6px 16px rgba(255, 79, 216, 0.4);
+}
+.btn-novo-jogo:hover {
+  filter: brightness(1.1);
+  transform: translateY(-3px);
+}
+
+/* ===== ATRIBUTOS ===== */
+.atributos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0 18px;
+}
+.attr-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--soft);
+  border: 3px solid var(--line);
+  border-radius: 16px;
+  font-weight: 700;
+}
+.attr-valor {
+  color: var(--acc);
+  font-size: 1.1rem;
+}
+.attr-mini-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 8px;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ===== MODAL DA FRASE ===== */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(74, 29, 107, 0.55);
+}
+.modal-card {
+  width: 100%;
+  max-width: 460px;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 24px;
+  text-align: center;
+  background: var(--white);
+  border: 5px solid var(--line);
+  border-radius: 30px;
+  box-shadow: var(--shadow);
+}
+.modal-titulo {
+  margin: 0 0 12px;
+  font-family: "Nunito", system-ui, sans-serif;
+  font-weight: 900;
+  color: var(--ink);
+}
+.frase-texto {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.frase-ganha,
+.frase-perde {
+  margin: 4px 0;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+.frase-ganha { color: #1e9e5a; }
+.frase-perde { color: #e74c3c; }
+
+/* ===== MOEDAS E PERSONAGENS BLOQUEADOS ===== */
+.moedas-bar {
+  align-self: flex-end;
+  margin-bottom: 14px;
+  padding: 8px 18px;
+  background: var(--white);
+  border: 3px solid var(--acc2);
+  border-radius: 99px;
+  font-weight: 800;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.card-princess.bloqueada {
+  border-color: var(--muted);
+}
+.card-princess.bloqueada svg {
+  filter: grayscale(0.85) brightness(0.92);
+  opacity: 0.75;
+}
+.cadeado {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 10px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.8rem;
+  border-radius: 99px;
+}
+
+/* ===== MODOS DE JOGO ===== */
+.modos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+.modos .btn-duelo {
+  margin-top: 0;
+}
+.btn-quiz {
+  background: linear-gradient(135deg, #9d86ff, var(--acc3));
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(124, 92, 255, 0.4);
+}
+.btn-beleza {
+  background: linear-gradient(135deg, #ff9ae8, var(--acc));
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(255, 79, 216, 0.4);
+}
+.attr-delta {
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.attr-delta.pos { color: #1e9e5a; }
+.attr-delta.neg { color: #e74c3c; }
+.frase-total {
+  margin: 8px 0 14px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+/* ===== MODO BELEZA ===== */
+.beleza-body {
+  max-width: 900px;
+  margin: 24px auto 0;
+  padding: 0 5%;
+}
+.beleza-tema-card {
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  text-align: center;
+  background: var(--white);
+  border: 5px solid var(--acc);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+.beleza-tema-label {
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.beleza-frase {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.beleza-grid {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.beleza-preview svg {
+  max-width: 100%;
+  height: auto;
+}
+.chip-roupa {
+  border-radius: 18px;
+  text-align: left;
+}
+.chip-roupa small {
+  display: block;
+  font-weight: 600;
+  font-size: 0.75rem;
+  opacity: 0.85;
+}
+.beleza-resultado {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 18px;
+  background: var(--white);
+  border: 5px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+.beleza-tema-info {
+  margin: 0 0 4px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--acc3);
+}
+.beleza-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--soft);
+  border: 3px solid var(--line);
+  border-radius: 20px;
+}
+.beleza-item.voce {
+  border-color: var(--acc2);
+  background: #fff8dc;
+}
+.beleza-medalha {
+  min-width: 34px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-align: center;
+}
+.beleza-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.beleza-info span {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* =====================================================
+   LAYOUT VERTICAL (uma coluna central em todas as telas)
+   ===================================================== */
+:root { --coluna: 880px; --muted: #7d4f86; }
+
+body {
+  background: linear-gradient(180deg, #ffd1f7 0%, #fff5fb 520px) var(--bg);
+  min-height: 100vh;
+}
+.tela { padding: 0 0 32px; }
+
+/* --- Início --- */
+.castle-bg {
+  min-height: 0;
+  background: none;
+  padding: 16px 16px 0;
+  overflow: visible;
+}
+.moedas-bar {
+  position: sticky;
+  top: 10px;
+  z-index: 20;
+  margin-bottom: 24px;
+}
+.castle { zoom: 0.6; margin: 34px 0 12px; max-width: 420px; flex-shrink: 0; }
+.game-title { font-size: clamp(1.9rem, 7vw, 3rem); line-height: 1.15; }
+.subtitle { margin-bottom: 4px; }
+.hint { margin-bottom: 20px; }
+
+.colecao {
+  width: 100%;
+  max-width: var(--coluna);
+  margin-bottom: 20px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 4px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+.colecao-bloqueada { background: rgba(236, 228, 246, 0.85); border-color: #d5c4e6; }
+.colecao-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.colecao h2 { margin: 0; font-size: 1.35rem; font-weight: 900; }
+.contador { font-weight: 800; color: var(--muted); }
+.progresso { width: 100%; height: 10px; margin-top: 10px; accent-color: var(--acc); }
+.grupo-titulo { margin: 18px 0 0; font-size: 1.05rem; font-weight: 800; color: var(--muted); }
+
+.princess-grid {
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+  justify-items: stretch;
+}
+.card-princess {
+  min-height: 0;
+  justify-content: flex-start;
+  padding: 12px 8px;
+  border-width: 4px;
+  border-radius: 22px;
+}
+.card-princess svg { max-width: 100%; }
+.card-name-princess { font-weight: 800; font-size: 1.05rem; }
+.card-princess.bloqueada { border-color: #bda8d1; box-shadow: none; }
+.card-princess.disponivel { border-color: var(--acc2); box-shadow: 0 0 0 4px rgba(255, 213, 79, 0.45); }
+.cadeado { position: static; margin-top: 8px; }
+.disponivel .cadeado { background: var(--acc2); color: #5a3a00; }
+
+/* --- Cabeçalhos --- */
+.montagem-header,
+.desfile-header {
+  max-width: var(--coluna);
+  margin: 0 auto;
+  padding: 12px 16px;
+  justify-content: center;
+  border: 4px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 28px 28px;
+}
+.montagem-header { justify-content: space-between; }
+.desfile-header h2 { width: 100%; text-align: center; font-size: clamp(1.2rem, 4.5vw, 1.6rem); }
+
+/* --- Montagem: boneca em cima, opções embaixo --- */
+.montagem-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  max-width: var(--coluna);
+  margin-top: 16px;
+  padding: 0 16px;
+  gap: 16px;
+}
+.preview-frame { width: min(100%, 380px); height: 480px; }
+.preview-frame svg { max-height: 94%; }
+.control-group label { text-align: center; font-weight: 800; }
+.options { justify-content: center; }
+.sel { text-align: center; margin-bottom: 0; color: #c0209f; }
+.atributos { margin-bottom: 0; }
+
+/* --- Quiz --- */
+.castle-redcarpet {
+  height: auto;
+  max-width: var(--coluna);
+  margin-top: 16px;
+  padding: 0 16px;
+}
+.castle-silhouette {
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  height: 80px;
+}
+.red-carpet { display: none; }
+.contestants {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  max-width: none;
+  padding: 18px 8px 8px;
+  background: #d00000;
+  border-radius: 0 0 24px 24px;
+}
+.contestant-card { position: relative; width: auto; padding: 14px 4px 8px; border-width: 3px; }
+.contestant-card svg { width: 100%; max-width: 90px; }
+.contestant-card .rank {
+  display: block;
+  width: auto;
+  height: auto;
+  padding: 0 8px;
+  white-space: nowrap;
+  border-radius: 99px;
+}
+.quiz-area { max-width: var(--coluna); margin-top: 16px; padding: 0 16px; }
+.tema-pergunta {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 14px;
+  background: var(--soft);
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+#pergunta { font-size: 1.4rem; }
+.alternativas { grid-template-columns: 1fr; }
+.btn-alt:disabled { cursor: default; transform: none; }
+#feedback { text-align: center; }
+
+/* --- Modo Beleza --- */
+.beleza-body { max-width: var(--coluna); margin-top: 16px; padding: 0 16px; }
+.beleza-grid { grid-template-columns: minmax(0, 1fr); }
+.beleza-preview svg { display: block; }
+#beleza-ops-roupa {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.chip-roupa { text-align: center; }
+
+@media (max-width: 480px) {
+  .modos, .atributos { grid-template-columns: 1fr; }
+  .preview-frame { height: 400px; }
+  .colecao { padding: 14px 10px; }
+  .princess-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .contestants { gap: 4px; padding-inline: 4px; }
+  .nome-contestant { overflow-wrap: anywhere; }
+}
+
+/* Castelo: torres apoiadas no chão */
+.castle { height: 260px; }
+.tower-left, .tower-right { top: auto; bottom: 0; left: 62px; }
+.tower-right { left: auto; right: 62px; }
+.tower-center { top: auto; bottom: 0; }
+.main-gate { z-index: 1; width: 80px; }
+.flag { top: 14px; }
+
+.castle-silhouette { display: none; }
+.contestants { border-radius: 24px; }
+
+.progresso { appearance: none; border: 0; border-radius: 99px; overflow: hidden; background: var(--line); }
+.progresso::-webkit-progress-bar { background: var(--line); }
+.progresso::-webkit-progress-value { background: var(--acc); }
+.progresso::-moz-progress-bar { background: var(--acc); }
+
+/* --- Montagem: atributos fixos à direita --- */
+.montagem-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  align-items: start;
+  max-width: 1040px;
+}
+.montagem-body > .preview-card,
+.montagem-body > .controls { grid-column: 1; min-width: 0; }
+.painel-atributos {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  position: sticky;
+  top: 12px;
+}
+.painel-atributos .atributos { grid-template-columns: 1fr; margin: 0; }
+
+/* Celular: painel estreito, só com ícone, nome curto e valor */
+@media (max-width: 600px) {
+  .montagem-body { grid-template-columns: minmax(0, 1fr) 96px; gap: 8px; padding: 0 8px; }
+  .painel-atributos { top: 8px; padding: 10px 5px; border-width: 3px; border-radius: 18px; }
+  .painel-atributos label { font-size: 0.8rem; line-height: 1.25; }
+  .painel-atributos .attr-linha { flex-direction: column; padding: 6px 2px; text-align: center; font-size: 0.8rem; }
+  .montagem-body .control-group:not(.painel-atributos) { padding: 14px 8px; }
+  .montagem-body .preview-card { padding: 10px; }
+  .montagem-body .preview-frame { height: 360px; }
+  .montagem-body .modos { grid-template-columns: 1fr; }
+  .montagem-body .chip-roupa, .montagem-body .options:not(.colors) .chip { padding-inline: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   ♿ Acessibilidade: Modo daltônico
+   Nunca depender só da cor: nomes escritos, ✔/✖ e bordas
+   diferentes + paleta azul/laranja (segura para daltonismo).
+   ============================================================ */
+
+.btn-daltonico {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 110;
+  padding: 10px 16px;
+  background: var(--white);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  font-weight: 800;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow);
+}
+.btn-daltonico[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--white);
+}
+
+/* amostra e rótulo dos chips de cor: escondidos no modo normal */
+.colors .chip .amostra,
+.colors .chip .rotulo { display: none; }
+
+/* ✔/✖ nas respostas do quiz (ajuda todo mundo) */
+.btn-alt.correta::before { content: "✔ "; }
+.btn-alt.errada::before { content: "✖ "; }
+
+/* --- Modo ligado --- */
+.modo-daltonico .colors { gap: 10px; }
+.modo-daltonico .colors .chip {
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  padding: 4px 14px 4px 5px;
+  font-size: 0.9rem;
+  border-width: 3px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white) !important;
+  color: var(--ink);
+}
+.modo-daltonico .colors .chip .amostra {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  flex: none;
+}
+.modo-daltonico .colors .chip .rotulo { display: inline; font-weight: 800; }
+
+/* seleção marcada com ✔ + contorno forte (não só mudança de cor) */
+.modo-daltonico .chip[aria-pressed="true"] {
+  background: var(--ink) !important;
+  color: var(--white);
+  border-color: var(--ink);
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.modo-daltonico .chip[aria-pressed="true"]::before {
+  content: "✔ ";
+  font-weight: 900;
+}
+.modo-daltonico .colors .chip[aria-pressed="true"]::before { content: "✔"; }
+
+/* quiz: azul (certo, borda sólida) x laranja (errado, borda tracejada) */
+.modo-daltonico .btn-alt.correta {
+  background: #cfe8ff;
+  border: 5px solid #0b5cad;
+  color: #08325e;
+}
+.modo-daltonico .btn-alt.errada {
+  background: #ffe2c2;
+  border: 5px dashed #b34700;
+  color: #5c2500;
+  text-decoration: line-through;
+}
+
+/* ganhos e perdas de atributos: azul/laranja (além dos sinais + e −) */
+.modo-daltonico .attr-delta.pos { color: #0b5cad; font-weight: 900; }
+.modo-daltonico .attr-delta.neg { color: #b34700; font-weight: 900; }
+
+@media (max-width: 600px) {
+  .btn-daltonico { font-size: 0.75rem; padding: 8px 12px; }
+}
+
+/* --- Modo daltônico: paleta Okabe-Ito (azul / laranja), distinguível
+       nos tipos mais comuns de daltonismo, no lugar do rosa/roxo --- */
+.modo-daltonico {
+  --bg: #f2f8fd;
+  --ink: #0b2a4a;
+  --soft: #e3f1fb;
+  --acc: #0072b2;
+  --acc2: #f0e442;
+  --acc3: #d55e00;
+  --line: #8fc3e6;
+  --muted: #3f6384;
+  --shadow: 0 8px 24px rgba(0, 114, 178, 0.22);
+}
+.modo-daltonico .sel { color: var(--acc); }
+.modo-daltonico #btn-daltonico,
+.modo-daltonico .btn-daltonico { border-color: var(--ink); }
+.modo-daltonico .btn-duelo.btn-beleza { background: linear-gradient(135deg, #e69f00, #d55e00); color: #fff; }
+.modo-daltonico .btn-duelo.btn-quiz { background: linear-gradient(135deg, #56b4e9, #0072b2); color: #fff; }
+
+/* fundos rosa fixos -> azul claro no modo daltônico */
+.modo-daltonico .castle-bg { background: linear-gradient(180deg, #d6ebfa 0%, #a9d3f0 45%, #7fb8e0 100%); }
+.modo-daltonico .preview-frame,
+.modo-daltonico .beleza-preview { background: linear-gradient(135deg, #d6ebfa, #8fc3e6); }
+.modo-daltonico .tela { background-color: var(--bg); }
+body.modo-daltonico { background: linear-gradient(180deg, #d6ebfa 0%, #f2f8fd 520px) var(--bg); }
+.modo-daltonico .tower { background: linear-gradient(180deg, #a9d3f0, #7fb8e0); border-color: #0072b2; }
+
+/* ============================================================
+   ❓ Tutorial
+   ============================================================ */
+.btn-tutorial {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 110;
+  padding: 10px 16px;
+  background: var(--acc3);
+  color: #fff;
+  border: 3px solid var(--ink);
+  font-weight: 800;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow);
+}
+.btn-tutorial[aria-pressed="true"] { background: var(--ink); }
+
+.tutorial-caixa {
+  position: fixed;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  z-index: 110;
+  width: min(560px, calc(100% - 24px));
+  background: var(--white);
+  color: var(--ink);
+  border: 4px solid var(--acc3);
+  border-radius: 22px;
+  padding: 12px 16px 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+.tutorial-topo { display: flex; align-items: center; gap: 8px; }
+.tutorial-mascote { font-size: 1.6rem; }
+.tutorial-contagem { margin-left: auto; font-size: 0.85rem; font-weight: 800; color: var(--muted); }
+.tutorial-fechar { background: var(--soft); color: var(--ink); width: 32px; height: 32px; padding: 0; font-weight: 900; }
+.tutorial-texto { margin: 8px 0 12px; font-size: 1.02rem; font-weight: 600; line-height: 1.45; }
+.tutorial-nav { display: flex; gap: 8px; }
+.tutorial-nav button { flex: 1; padding: 10px 12px; font-weight: 800; background: var(--acc3); color: #fff; }
+.tutorial-nav button:disabled { opacity: 0.4; cursor: default; }
+
+.tutorial-destaque {
+  outline: 5px dashed var(--acc3) !important;
+  outline-offset: 6px;
+  border-radius: 18px;
+  animation: tutPulsa 1.2s ease-in-out infinite;
+}
+@keyframes tutPulsa { 50% { outline-color: var(--acc2); } }
+body.tutorial-on { padding-bottom: 260px; }
+
+.modo-daltonico .tutorial-caixa { border-color: #0072b2; }
+.modo-daltonico .btn-tutorial { background: #0072b2; }
+.modo-daltonico .btn-tutorial[aria-pressed="true"] { background: var(--ink); }
+.modo-daltonico .tutorial-nav button { background: #0072b2; }
+.modo-daltonico .tutorial-destaque { outline-color: #0072b2 !important; }
+
+@media (prefers-reduced-motion: reduce) { .tutorial-destaque { animation: none; } }
+@media (max-width: 600px) {
+  .btn-tutorial { font-size: 0.75rem; padding: 8px 12px; }
+  .tutorial-texto { font-size: 0.92rem; }
+}
+
+/* ============================================================
+   📱 Celular (portabilidade): toque, telas pequenas, instalação
+   ============================================================ */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { overscroll-behavior-y: contain; }
+button, .chip, .card-princess, .btn-alt { touch-action: manipulation; }
+
+/* altura de tela correta em celulares (barra do navegador some/aparece) */
+.tela, .castle-bg { min-height: 100vh; min-height: 100dvh; }
+
+/* respeita notch e barra de gestos */
+.btn-tutorial, .btn-daltonico { bottom: calc(12px + env(safe-area-inset-bottom)); }
+.btn-tutorial { left: calc(12px + env(safe-area-inset-left)); }
+.btn-daltonico { right: calc(12px + env(safe-area-inset-right)); }
+.tutorial-caixa { bottom: calc(72px + env(safe-area-inset-bottom)); }
+.toast { bottom: calc(24px + env(safe-area-inset-bottom)); }
+.castle-bg, .montagem-header, .desfile-header { padding-left: max(5%, env(safe-area-inset-left)); padding-right: max(5%, env(safe-area-inset-right)); }
+
+/* no toque não existe "passar o mouse": evita efeito que fica preso */
+@media (hover: none) {
+  .chip:hover, .btn-alt:hover, .card-princess:hover, .btn-duelo:hover { transform: none; }
+}
+
+/* botões flutuantes viram ícones redondos no celular (não cobrem o jogo) */
+.bt-icone { font-size: 1.15rem; line-height: 1; }
+.bt-texto { margin-left: 6px; }
+@media (max-width: 700px) {
+  .btn-tutorial, .btn-daltonico {
+    width: 48px; height: 48px; padding: 0;
+    display: grid; place-items: center;
+  }
+  .bt-icone { font-size: 1.4rem; }
+  .bt-texto {  /* some da vista, mas continua para leitores de tela */
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; margin: 0;
+  }
+  .btn-tutorial[aria-pressed="true"]::after,
+  .btn-daltonico[aria-pressed="true"]::after {
+    content: "✔"; position: absolute; top: -6px; right: -6px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--acc2); color: #000; font-size: 0.8rem; font-weight: 900;
+    display: grid; place-items: center; border: 2px solid var(--ink);
+  }
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  body.tutorial-on { padding-bottom: 300px; }
+
+  /* roupas em 2 colunas: menos rolagem */
+  #ops-roupa, #beleza-ops-roupa { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  #ops-roupa .chip, #beleza-ops-roupa .chip { min-height: 48px; }
+  .chip, .btn-alt { min-height: 44px; }   /* alvo de toque confortável */
+}
+
+/* bonecas dos desfiles cabem em telas bem pequenas (320px) */
+.contestant-card svg { width: 100% !important; max-width: 90px; height: auto !important; }
+
+/* celular deitado: caixa de dicas mais baixinha */
+@media (max-height: 500px) {
+  .tutorial-caixa { bottom: calc(64px + env(safe-area-inset-bottom)); padding: 8px 14px 10px; }
+  .tutorial-texto { margin: 4px 0 8px; font-size: 0.88rem; }
+  .tutorial-nav button { padding: 7px 10px; }
+  body.tutorial-on { padding-bottom: 190px; }
+}
+
+/* ============================================================
+   🌐 Jogar na WEB no PC e no celular — sem baixar nada
+   Mesmo endereço, dois tamanhos de tela: telão com mouse/teclado
+   no computador, toque confortável e retrato/paisagem no celular.
+   (Regras novas vêm no fim do arquivo para valer sobre as anteriores.)
+   ============================================================ */
+
+/* nada vaza para o lado, em nenhum tamanho de tela */
+html, body { overflow-x: clip; }
+img, svg { max-width: 100%; }
+.tela { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); } /* não cobrir o fim da página com os botões flutuantes */
+
+/* título que recebe o foco ao trocar de tela (PC/teclado) não ganha anel */
+.tela h1[tabindex="-1"]:focus,
+.tela h2[tabindex="-1"]:focus { outline: none; }
+
+/* selos da tela inicial + aviso sem JavaScript */
+.web-badge {
+  margin: 2px 0 6px;
+  padding: 8px 18px;
+  background: var(--white);
+  border: 3px solid var(--acc2);
+  border-radius: 99px;
+  box-shadow: var(--shadow);
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-align: center;
+}
+.device-hint {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-align: center;
+}
+.noscript-aviso {
+  margin: 16px;
+  padding: 16px 20px;
+  background: var(--white);
+  border: 4px solid var(--acc);
+  border-radius: 20px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* número na alternativa do Quiz ("1. ...") + dica de teclado só no PC */
+.numero-opcao { font-weight: 900; opacity: 0.75; }
+.teclas-dica { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .teclas-dica {
+    display: block;
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+  }
+}
+
+/* alvos de toque confortáveis (dedo não erra o botão) */
+@media (pointer: coarse) {
+  button { min-height: 48px; }
+  .chip { min-height: 48px; font-size: 0.95rem; }
+  .colors .chip { min-width: 48px; }
+  .tutorial-fechar { min-width: 48px; min-height: 48px; }
+  .btn-tutorial .bt-icone, .btn-daltonico .bt-icone { font-size: 1.4rem; }
+  button:not(:disabled):active { transform: scale(0.97); }
+}
+
+/* sem mouse, o efeito de "passar por cima" não pode ficar preso no toque */
+@media (hover: none) {
+  .btn-voltar:hover, .btn-alt:hover, .chip:hover,
+  .card-princess:hover, .btn-duelo:hover, .btn-novo-jogo:hover { transform: none; }
+}
+
+/* ---------- PC grande (1140px+): ocupa o telão em vez de uma coluna fina ---------- */
+@media (min-width: 1024px) {
+  :root { --coluna: 1160px; }
+
+  .princess-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 18px; }
+  .colecao { padding: 24px; }
+
+  /* montagem em 3 colunas: boneca | opções | atributos, tudo visível sem rolar */
+  .montagem-body { grid-template-columns: 360px minmax(0, 1fr) 260px; max-width: 1160px; gap: 20px; }
+  .montagem-body > .preview-card {
+    grid-column: 1; grid-row: 1;
+    position: sticky; top: 16px;
+  }
+  .montagem-body > .controls { grid-column: 2; grid-row: 1; }
+  .painel-atributos { grid-column: 3; grid-row: 1; top: 16px; }
+  .painel-atributos .atributos { grid-template-columns: 1fr; }
+  .preview-frame { width: 100%; height: 480px; }
+
+  /* quiz legível no telão: alternativas lado a lado */
+  .quiz-area { max-width: 780px; }
+  .quiz-card { padding: 28px; }
+  .btn-alt { min-height: 56px; font-size: 1.08rem; }
+  .contestant-card svg { max-width: 120px; }
+
+  /* modo beleza: boneca fixa à esquerda, roupas à direita */
+  .beleza-body { max-width: 1160px; }
+  .beleza-grid { grid-template-columns: 340px minmax(0, 1fr); gap: 22px; }
+  .beleza-grid > .preview-card { position: sticky; top: 16px; }
+  #beleza-ops-roupa { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+}
+
+/* ---------- Tablet (701–1023px) e telas médias ---------- */
+@media (min-width: 701px) and (max-width: 1023px) {
+  .alternativas { grid-template-columns: 1fr 1fr; }
+  .montagem-body { grid-template-columns: minmax(0, 1fr) 220px; max-width: 920px; }
+  .preview-frame { height: min(56dvh, 460px); }
+  .beleza-grid { grid-template-columns: 280px minmax(0, 1fr); }
+}
+
+/* ---------- Telas a partir de 701px: alternativas do Quiz em 2 colunas ---------- */
+@media (min-width: 701px) {
+  .alternativas { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Celular/header, pódio e janela final ---------- */
+@media (max-width: 600px) {
+  .boneca-nome { order: -1; flex-basis: 100%; font-size: 1.45rem; } /* nome em cima, Voltar/moedas embaixo */
+  .montagem-body .preview-frame { width: min(100%, 320px); height: min(48dvh, 380px); min-height: 280px; }
+  .toast { bottom: calc(76px + env(safe-area-inset-bottom)); width: calc(100% - 24px); box-sizing: border-box; }
+
+  .podium { gap: 8px; }
+  .podium-lugar.primeiro { width: min(30vw, 120px); }
+  .podium-lugar.segundo { width: min(26vw, 100px); }
+  .podium-lugar.terceiro { width: min(22vw, 80px); }
+  .podium-lugar.primeiro .podio-pe { height: min(30dvh, 170px); }
+  .podium-lugar.segundo .podio-pe { height: min(25dvh, 140px); }
+  .podium-lugar.terceiro .podio-pe { height: min(20dvh, 110px); }
+
+  .modal { padding: 12px; }
+  .modal-card { max-height: calc(100dvh - 24px); }
+}
+
+/* ---------- Celular pequeno (≤480px): uma coluna de verdade, sem espremer ---------- */
+@media (max-width: 480px) {
+  .montagem-body { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .montagem-body > .preview-card { grid-column: 1; grid-row: 1; }
+  .montagem-body > .controls { grid-column: 1; grid-row: 3; }
+  .painel-atributos {
+    grid-column: 1; grid-row: 2;
+    position: static; width: auto;
+  }
+  .painel-atributos label { text-align: center; }
+  .painel-atributos .atributos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .painel-atributos .attr-linha { padding: 6px 2px; font-size: 0.78rem; }
+
+  .montagem-body .preview-frame { height: min(44dvh, 340px); min-height: 260px; }
+  .contestants { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* 2x2: bonequinhas maiores */
+  .castle { zoom: 0.5; }
+  .desfile-header h2 { font-size: 1.15rem; }
+  .beleza-frase { font-size: 1.25rem; }
+}
+
+/* ---------- Telas bem pequenas (≤360px) ---------- */
+@media (max-width: 360px) {
+  .painel-atributos .atributos { grid-template-columns: 1fr 1fr; }
+  .game-title { font-size: 1.7rem; }
+  .card-name-princess { font-size: 0.95rem; overflow-wrap: anywhere; }
+}
+
+/* ---------- Celular deitado (tela baixa): nada de castelo/preview gigante ---------- */
+@media (max-height: 500px) {
+  .castle { zoom: 0.42; margin: 10px 0 4px; }
+  .montagem-body .preview-frame { height: min(86dvh, 420px); min-height: 0; }
+  .beleza-preview svg { max-width: 180px; }
+  .contestant-card svg { max-width: 64px; }
+  .montagem-body { gap: 10px; }
+  .web-badge, .device-hint { margin-bottom: 8px; }
+}
